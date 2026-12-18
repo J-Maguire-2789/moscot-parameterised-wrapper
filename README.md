@@ -208,11 +208,7 @@ This method has been tested on two datasets so far, with one having a defined 'e
 
 # Citation
 
-
-
-To come following Zenodo upload.
-
-
+[![DOI](https://zenodo.org/badge/github/1502328808.svg)](https://doi.org/10.5281/zenodo.25394526)
 
 # Contact
 

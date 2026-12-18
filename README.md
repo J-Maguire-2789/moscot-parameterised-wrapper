@@ -1,8 +1,10 @@
-# moscot TemporalProblem wrapper + integrated epsilon and tau sweepers:
-
-
+# moscot TemporalProblem wrapper + integrated epsilon and tau sweepers
 
 This project is a parameterised "plug and play" style wrapper taking a pre-processed AnnData object through all steps of the moscot TemporalProblem pipeline. I wanted this wrapper to not only be convenient, but also informative; therefore, there are detailed explainers of key hyperparameters such as epsilon and tau; the goal in mind was to make a piece of software accessible enough for wet-lab groups to use moscot to answer their biological questions. I've also built epsilon and tau sweepers, to better justify hyperparameter choices per dataset.
+
+[moscot publication](https://www.nature.com/articles/s41586-024-08453-2)
+
+[moscot documentation](https://moscot.readthedocs.io/en/latest/)
 
 
 

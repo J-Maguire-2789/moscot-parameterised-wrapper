@@ -15,6 +15,32 @@ This project is a parameterised "plug and play" style wrapper taking a pre-proce
 moscot maps onto real experimental timepoints whereas pseudo-time based approaches infer a mathematically informed trajectory from the data. This makes moscot an attractive alternative for those labs that are able to run time-coursed experimental approaches. Additionally, moscot can be configured to use an unbalanced form of optimal transport which allows for a defined amount of mass (typically proliferating and/or dying cells) to escape the process. Pseudo-time approaches cannot do this by default, so having the option to allow for this mass to exit allows for an arguably more biologically faithful analysis.
 
 
+# Suggested setup
+
+```
+git clone https://github.com/J-Maguire-2789/moscot-parameterised-wrapper
+
+cd moscot-parameterised-wrapper/moscot_wrapper_files
+
+mamba env create -f moscot-wrapper.yml
+
+mamba activate moscot-wrapper
+```
+Sample dataset from the moscot paper
+```
+wget https://ftp.ncbi.nlm.nih.gov/geo/series/GSE132nnn/GSE132188/suppl/GSE132188_adata.h5ad.h5
+```
+
+This will get you everything necessary for the baseline version of this wrapper, using your CPU. Info on using this wrapper on GPU is below.
+
+I developed this wrapper from a local WSL2 VM on my desktop. I also have a full guide on how to set one of these up (including GPU passthrough for using CUDA acceleration for single-cell work) which can be found here: https://github.com/J-Maguire-2789/Local-WSL2-guide-JM 
+
+For those of you on a cluster, your hardworking IT people will have sorted most of the backend, including the GPU component. What you need to do is request a GPU for the job itself via your site's scheduler.
+
+In either case, running moscot through a CUDA-enabled jaxlib is surprisingly simple. Check your CUDA version with `nvidia-smi` and then run `pip install --upgrade "jax[cuda13]"` (replace \[cuda13] with \[cuda12] if you have a 12.x CUDA version). Check it installed right with `import jax; print(jax.devices())` in python, and pray it prints 'CudaDevice' instead of 'CpuDevice'.
+
+More details on this can be found here: https://docs.jax.dev/en/latest/installation.html#install-nvidia-gpu
+
 
 # What do I need to run this wrapper?
 
@@ -104,21 +130,6 @@ Note for non human or mouse users: The workaround is quite finicky and manual. Y
 
 
 7\) To re-run the wrapper with a loaded temporal problem, change "saved\_problem": None, to "saved\_problem": "outputs/your\_dataset\_name\_temporal\_problem" (you can find what you saved it as either at the end of the notebook or in your outputs folder). This will bypass anything that solves temporal problem, saving you re-doing unnecessary compute.
-
-
-
-# Suggested setup
-
-There is a .yml file for your convenience `mamba env create -f moscot_wrapper.yml` or `conda env create -f moscot_wrapper.yml` will get you everything necessary for the baseline version of this wrapper, using your CPU. Info on using this wrapper on GPU is below.
-
-I developed this wrapper from a local WSL2 VM on my desktop. I also have a full guide on how to set one of these up (including GPU passthrough for using CUDA acceleration for single-cell work) which can be found here: https://github.com/J-Maguire-2789/Local-WSL2-guide-JM 
-
-For those of you on a cluster, your hardworking IT people will have sorted most of the backend, including the GPU component. What you need to do is request a GPU for the job itself via your site's scheduler.
-
-In either case, running moscot through a CUDA-enabled jaxlib is surprisingly simple. Check your CUDA version with `nvidia-smi` and then run `pip install --upgrade "jax[cuda13]"` (replace \[cuda13] with \[cuda12] if you have a 12.x CUDA version). Check it installed right with `import jax; print(jax.devices())` in python, and pray it prints 'CudaDevice' instead of 'CpuDevice'.
-
-More details on this can be found here: https://docs.jax.dev/en/latest/installation.html#install-nvidia-gpu
-
 
 
 # How does the epsilon sweeper work?

@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below. Thanks!"
+title: "moscot parameterised wrapper with epsilon and tau sweepers"
+authors:
+  - family-names: Maguire
+    given-names: John
+    orcid: "https://orcid.org/0009-0002-0691-499X"
+version: 1.0.0
+doi: 10.5281/zenodo.25394526
+date-released: 2026-12-18
+url: "https://github.com/J-Maguire-2789/moscot-parameterised-wrapper"
+license: MIT
